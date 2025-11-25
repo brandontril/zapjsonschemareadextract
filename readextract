@@ -1,0 +1,31 @@
+{
+  "$id": "alpha_school_lessons_learned_schema",
+  "type": "object",
+  "title": "LessonsLearnedExtraction",
+  "description": "Extracts explicit lessons learned from a meeting transcript.",
+  "properties": {
+    "lessons": {
+      "type": "array",
+      "description": "A list of explicit lessons learned identified in the transcript.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^LL-\\d{3}$",
+            "description": "Sequential lesson identifier, e.g. LL-001, LL-002."
+          },
+          "lesson_summary": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A concise 1–2 sentence summary containing only explicit context from the transcript."
+          }
+        },
+        "required": ["id", "lesson_summary"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["lessons"],
+  "additionalProperties": false
+}
